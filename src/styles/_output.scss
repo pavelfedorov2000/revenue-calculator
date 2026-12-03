@@ -1,0 +1,163 @@
+@use 'vars' as *;
+
+.calculator-form {
+  &__result {
+    width: 36rem;
+    display: grid;
+    row-gap: 3rem;
+
+    @media (max-width: 1200px) {
+      position: relative;
+      width: 28rem;
+      background-color: $gray-bg;
+    }
+
+    @media (max-width: 959px) {
+      width: 100%;
+      padding: 4rem 0 6rem;
+
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2rem;
+        background-color: $gray-bg;
+      }
+
+      &::before {
+        left: -2rem;
+      }
+
+      &::after {
+        right: -2rem;
+      }
+    }
+  }
+
+  &__charts {
+    @extend %flex-row-end;
+
+    @media (max-width: 959px) {
+      display: none;
+    }
+  }
+
+  &__chart {
+    width: 16rem;
+    text-align: center;
+
+    @media (max-width: 1200px) {
+      width: 12rem;
+    }
+  }
+
+  &__result-value {
+    font-weight: 900;
+    font-size: 2rem;
+    line-height: 2.3rem;
+    margin-bottom: 2rem;
+
+    @media (max-width: 1200px) {
+      font-size: 1.6rem;
+      line-height: 1.9rem;
+    }
+  }
+
+  &__result-scale {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 2rem 1rem 6rem rgba(0, 0, 0, 0.07);
+    border-radius: 1.5rem;
+    background-color: #fff;
+
+    &--invest {
+      height: 10rem;
+    }
+
+    &--get {
+      height: 19.2rem;
+    }
+  }
+
+  &__result-fill {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    background-color: $accent;
+    border-radius: 1.5rem 1.5rem 0 0;
+    transition: height 0.4s ease;
+    animation: grow 1s ease;
+  }
+
+  &__table-row {
+    @extend %flex-row-center;
+    color: $gray-text;
+
+    &:first-child {
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__table-total {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: $border;
+  }
+
+  &__btn {
+    width: 100%;
+    height: 7rem;
+    background-color: $accent;
+    border-radius: 0 9rem 0 6.1rem;
+    @extend %flex-center;
+    font-weight: 900;
+    color: $black;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.3s all;
+
+    @media (any-hover: hover) {
+      &:hover {
+        background-color: $black;
+        color: $accent;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      font-size: 1.6rem;
+      line-height: 1.9rem;
+    }
+
+    @media (max-width: 479px) {
+      height: 5.6rem;
+    }
+  }
+}
+
+.profit-value {
+  font-weight: 900;
+  font-size: 2.4rem;
+  line-height: 2.8rem;
+  color: $black;
+
+  @media (max-width: 479px) {
+    font-size: 1.8rem;
+    line-height: 2.1rem;
+  }
+}
+
+@keyframes grow {
+  from {
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calculator-form__result-fill {
+    transition: none;
+    animation: none;
+  }
+}

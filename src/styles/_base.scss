@@ -1,0 +1,191 @@
+@use 'vars' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(100vw / 1920 * 10);
+
+  @media (max-width: 1200px) {
+    font-size: calc(100vw / 960 * 10);
+  }
+
+  @media (max-width: 959px) {
+    font-size: calc(100vw / 640 * 10);
+  }
+
+  @media (max-width: 639px) {
+    font-size: calc(100vw / 480 * 10);
+  }
+
+  @media (max-width: 479px) {
+    font-size: calc(100vw / 320 * 10);
+  }
+}
+
+body {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  margin: 0;
+  padding: 6rem 0;
+  overflow-x: hidden;
+  min-width: 32rem;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.8rem;
+  line-height: 2.1rem;
+  font-weight: 500;
+  color: $black;
+  @extend %vertical-align;
+
+  @media (max-width: 1200px) {
+    padding: 9rem 0;
+  }
+
+  @media (max-width: 959px) {
+    padding-bottom: 0;
+    padding-top: 6rem;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    width: 78rem;
+    background-color: $gray-bg;
+
+    @media (max-width: 1200px) {
+      width: 32rem;
+    }
+
+    @media (max-width: 959px) {
+      display: none;
+    }
+  }
+}
+
+#root {
+  width: 100%;
+}
+
+h1,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 0.2rem solid $black;
+  outline-offset: 0.2rem;
+}
+
+fieldset {
+  min-width: 0;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: $container + $gap * 2;
+  max-width: 100%;
+  padding: 0 $gap;
+  margin: 0 auto;
+}
+
+.title {
+  position: relative;
+  font-weight: bold;
+  font-size: 3.6rem;
+  line-height: 4.2rem;
+  margin-bottom: 3rem;
+  padding-left: 6.8rem;
+
+  &::before {
+    content: '';
+    @extend %pos-center-y;
+    left: 0;
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 0.9rem;
+    background-color: $accent;
+  }
+
+  @media (max-width: 639px) {
+    font-size: 2.8rem;
+    line-height: 3.3rem;
+    margin-bottom: 6rem;
+  }
+
+  @media (max-width: 479px) {
+    font-size: 2rem;
+    line-height: 2.3rem;
+    padding-left: 6rem;
+    margin-bottom: 4rem;
+  }
+}
+
+// ===================== RADIO ===================== //
+.radio-box {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.radio-style {
+  @extend %pos-center-x;
+  bottom: 0;
+  width: 4rem;
+  height: 0.3rem;
+  border-radius: 0.3rem;
+  background-color: transparent;
+}
+
+.calculator-form__currency-label:has(.radio-box:checked) {
+  color: $accent;
+
+  .radio-style {
+    background-color: $accent;
+  }
+}
+
+.calculator-form__currency-label:has(.radio-box:focus-visible) {
+  outline: 0.2rem solid $black;
+  outline-offset: 0.2rem;
+}

@@ -1,0 +1,52 @@
+// colors
+$accent: #fbed10;
+$gray-text: #999999;
+$black: #222222;
+$gray-bg: #fafafa;
+$border-color: #eeeeee;
+$border: 0.2rem solid $border-color;
+
+$container: 116rem;
+$gap: 2rem;
+
+%vertical-align {
+  display: flex;
+  align-items: center;
+}
+
+%flex-center {
+  @extend %vertical-align;
+  justify-content: center;
+}
+
+%flex-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+%flex-row-end {
+  @extend %flex-row;
+  align-items: flex-end;
+}
+
+%flex-row-center {
+  @extend %flex-row;
+  align-items: center;
+}
+
+%pos-center-x {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+%pos-center-y {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+%field {
+  border: $border;
+  border-radius: 0.9rem;
+}

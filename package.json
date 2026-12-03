@@ -1,36 +1,27 @@
 {
-    "name": "Calculator",
-    "version": "1.0.0",
-    "description": "",
-    "main": "index.js",
-    "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1",
-        "gulp": "gulp"
-    },
-    "author": "",
-    "license": "ISC",
-    "devDependencies": {
-        "browser-sync": "^2.26.7",
-        "del": "^6.0.0",
-        "gulp": "^4.0.2",
-        "gulp-autoprefixer": "^7.0.1",
-        "gulp-clean-css": "^4.3.0",
-        "gulp-cli": "^2.3.0",
-        "gulp-file-include": "^2.3.0",
-        "gulp-group-css-media-queries": "^1.2.2",
-        "gulp-imagemin": "^7.1.0",
-        "gulp-rename": "^2.0.0",
-        "gulp-sass": "^4.1.0",
-        "gulp-uglify-es": "^2.0.0",
-        "webp-converter": "^2.2.3"
-    },
-    "browserslist": [
-        "last 1 version",
-        "> 1%",
-        "maintained node versions",
-        "not dead"
-    ],
-    "dependencies": {
-        "gulp-htmlmin": "^5.0.1"
-    }
+  "name": "revenue-calculator",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "rc-slider": "^11.1.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "sass": "^1.108.2",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
 }
