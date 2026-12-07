@@ -1,7 +1,11 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+/** @see https://vite.dev/config/ */
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    /** Aliases are taken from `paths` in tsconfig.app.json */
+    tsconfigPaths: true,
+  },
 })

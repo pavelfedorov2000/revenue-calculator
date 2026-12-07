@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint && stylelint \"src/**/*.scss\"",
+    "lint:fix": "oxlint --fix && stylelint \"src/**/*.scss\" --fix",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -20,7 +21,10 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
+    "postcss-scss": "^4.0.9",
     "sass": "^1.108.2",
+    "stylelint": "^18.2.0",
+    "stylelint-order": "^9.0.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
   }

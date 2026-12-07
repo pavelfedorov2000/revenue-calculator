@@ -1,15 +1,10 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { AMOUNT, CURRENCIES, TERM, type Currency } from './constants';
-import { calculate } from './lib/calc';
-import { todayISO } from './lib/date';
-import { CurrencySelect } from './components/CurrencySelect';
-import { AmountField } from './components/AmountField';
-import { TermField } from './components/TermField';
-import { DatesField } from './components/DatesField';
-import { Result } from './components/Result';
+import { AMOUNT, CURRENCIES, TERM, type TCurrency, TEXTS } from '@constants';
+import { calculate, todayISO } from '@utils';
+import { AmountField, CurrencySelect, DatesField, Result, TermField } from '@components';
 
 export default function App() {
-  const [currency, setCurrency] = useState<Currency>(CURRENCIES[0]);
+  const [currency, setCurrency] = useState<TCurrency>(CURRENCIES[0]);
   const [amount, setAmount] = useState<number>(AMOUNT.initial);
   const [termMonths, setTermMonths] = useState<number>(TERM.initial);
   const [startDate, setStartDate] = useState<string>(todayISO);
@@ -21,13 +16,13 @@ export default function App() {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Здесь будет отправка на бэкенд.
+    /** TODO: send the data to the backend. */
     console.log({ currency, amount, termMonths, startDate, ...result });
   };
 
   return (
     <div className="container">
-      <h1 className="title">Калькулятор доходности</h1>
+      <h1 className="title">{TEXTS.title}</h1>
       <form className="calculator-form" onSubmit={handleSubmit}>
         <div className="calculator-form__input">
           <CurrencySelect value={currency} onChange={setCurrency} />

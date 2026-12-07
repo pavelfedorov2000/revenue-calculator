@@ -1,31 +1,29 @@
 import { useState } from 'react';
 import Slider from 'rc-slider';
-import { AMOUNT, type Currency } from '../constants';
-import { formatAmount } from '../lib/format';
+import { AMOUNT, type TCurrency, TEXTS } from '@constants';
+import { clamp, formatAmount, parseDecimal } from '@utils';
 
-interface Props {
+type TProps = {
   value: number;
-  currency: Currency;
+  currency: TCurrency;
   onChange: (value: number) => void;
-}
+};
 
-const clamp = (n: number) => Math.min(AMOUNT.max, Math.max(AMOUNT.min, n));
-
-export function AmountField({ value, currency, onChange }: Props) {
-  // Пока пользователь печатает, держим «сырую» строку, чтобы не перебивать ввод форматированием.
+export function AmountField({ value, currency, onChange }: TProps) {
+  /** Raw input while the user is typing, so formatting doesn't interrupt the input. `null` = show the formatted value. */
   const [draft, setDraft] = useState<string | null>(null);
 
   const handleInput = (raw: string) => {
     setDraft(raw);
-    const parsed = Number(raw.replace(',', '.'));
-    if (raw.trim() !== '' && Number.isFinite(parsed)) onChange(clamp(parsed));
+    const parsed = parseDecimal(raw);
+    if (parsed !== null) onChange(clamp(parsed, AMOUNT.min, AMOUNT.max));
   };
 
   return (
     <fieldset className="calculator-form__row calculator-form__first-range calculator-form__row--sb">
       <div className="calculator-form__range calculator-form__sum-range">
         <label className="calculator-form__range-label" id="amount-label">
-          Сумма инвестиций
+          {TEXTS.amount.label}
         </label>
         <Slider
           className="range range--sum"

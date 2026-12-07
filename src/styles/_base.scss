@@ -1,4 +1,6 @@
+@use 'sass:map';
 @use 'vars' as *;
+@use 'mixins' as *;
 
 *,
 *::before,
@@ -7,26 +9,19 @@
 }
 
 html {
-  font-size: calc(100vw / 1920 * 10);
+  font-size: root-font-size(map.get($root-design-widths, base));
 
-  @media (max-width: 1200px) {
-    font-size: calc(100vw / 960 * 10);
-  }
-
-  @media (max-width: 959px) {
-    font-size: calc(100vw / 640 * 10);
-  }
-
-  @media (max-width: 639px) {
-    font-size: calc(100vw / 480 * 10);
-  }
-
-  @media (max-width: 479px) {
-    font-size: calc(100vw / 320 * 10);
+  @each $name, $width in $root-design-widths {
+    @if $name != base {
+      @include media-down($name) {
+        font-size: root-font-size($width);
+      }
+    }
   }
 }
 
 body {
+  @extend %vertical-align;
   position: relative;
   z-index: 1;
   min-height: 100vh;
@@ -39,13 +34,12 @@ body {
   line-height: 2.1rem;
   font-weight: 500;
   color: $black;
-  @extend %vertical-align;
 
-  @media (max-width: 1200px) {
+  @include media-down(xl) {
     padding: 9rem 0;
   }
 
-  @media (max-width: 959px) {
+  @include media-down(lg) {
     padding-bottom: 0;
     padding-top: 6rem;
   }
@@ -60,11 +54,11 @@ body {
     width: 78rem;
     background-color: $gray-bg;
 
-    @media (max-width: 1200px) {
+    @include media-down(xl) {
       width: 32rem;
     }
 
-    @media (max-width: 959px) {
+    @include media-down(lg) {
       display: none;
     }
   }
@@ -136,8 +130,8 @@ fieldset {
   padding-left: 6.8rem;
 
   &::before {
-    content: '';
     @extend %pos-center-y;
+    content: '';
     left: 0;
     width: 4.8rem;
     height: 4.8rem;
@@ -145,13 +139,13 @@ fieldset {
     background-color: $accent;
   }
 
-  @media (max-width: 639px) {
+  @include media-down(md) {
     font-size: 2.8rem;
     line-height: 3.3rem;
     margin-bottom: 6rem;
   }
 
-  @media (max-width: 479px) {
+  @include media-down(sm) {
     font-size: 2rem;
     line-height: 2.3rem;
     padding-left: 6rem;

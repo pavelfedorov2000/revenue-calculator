@@ -1,26 +1,27 @@
 @use 'vars' as *;
+@use 'mixins' as *;
 
 // ===================== RANGE SLIDER (rc-slider) ===================== //
-.range.rc-slider {
+.range#{$rc-slider} {
   padding: 0;
   border-radius: 0;
   font-family: inherit;
 
-  .rc-slider-rail,
-  .rc-slider-track {
+  #{$rc-slider}-rail,
+  #{$rc-slider}-track {
     height: 1rem;
     border-radius: 3rem;
   }
 
-  .rc-slider-rail {
+  #{$rc-slider}-rail {
     background-color: $border-color;
   }
 
-  .rc-slider-track {
+  #{$rc-slider}-track {
     background-color: $accent;
   }
 
-  .rc-slider-handle {
+  #{$rc-slider}-handle {
     width: 1.5rem;
     height: 3.8rem;
     margin-top: 0;
@@ -36,49 +37,49 @@
     }
 
     &:focus-visible,
-    &.rc-slider-handle-dragging.rc-slider-handle-dragging.rc-slider-handle-dragging {
+    &#{$rc-slider}-handle-dragging {
       border: none;
       box-shadow: 0 0 2rem rgba(0, 0, 0, 0.15), 0 0 0 0.3rem rgba($accent, 0.8);
     }
   }
 
-  .rc-slider-dot {
+  #{$rc-slider}-dot {
     display: none;
   }
 }
 
-.range--sum.rc-slider {
+.range--sum#{$rc-slider} {
   height: 5.4rem;
 
-  .rc-slider-rail,
-  .rc-slider-track {
+  #{$rc-slider}-rail,
+  #{$rc-slider}-track {
     top: 2.2rem;
   }
 
-  .rc-slider-handle {
+  #{$rc-slider}-handle {
     top: 0.8rem;
   }
 }
 
-.range--term.rc-slider {
+.range--term#{$rc-slider} {
   height: 6.8rem;
 
-  .rc-slider-rail,
-  .rc-slider-track {
+  #{$rc-slider}-rail,
+  #{$rc-slider}-track {
     top: 1.4rem;
   }
 
-  .rc-slider-handle {
+  #{$rc-slider}-handle {
     top: 0;
   }
 
-  .rc-slider-mark {
+  #{$rc-slider}-mark {
     top: auto;
     bottom: 0;
     height: 2.1rem;
   }
 
-  .rc-slider-mark-text {
+  #{$rc-slider}-mark-text {
     font-size: 1.8rem;
     line-height: 2.1rem;
     color: #ccc;
@@ -87,12 +88,12 @@
       color: #ccc;
     }
 
-    @media (max-width: 1200px) {
+    @include media-down(xl) {
       font-size: 1.6rem;
       line-height: 1.9rem;
     }
 
-    @media (max-width: 480px) {
+    @include media-down(sm) {
       font-size: 1.4rem;
       line-height: 1.6rem;
     }

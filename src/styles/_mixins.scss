@@ -1,0 +1,21 @@
+@use 'sass:map';
+@use 'vars' as *;
+
+// Root font-size that makes 1rem = $base px on a layout $design-width px wide.
+// root-font-size(1920) → calc(100vw / 1920 * 10)
+@function root-font-size($design-width, $base: $root-font-base) {
+  @return calc(100vw / #{$design-width} * #{$base});
+}
+
+// Media query for screens up to the $name breakpoint (max-width).
+@mixin media-down($name) {
+  $value: map.get($breakpoints, $name);
+
+  @if not $value {
+    @error "Unknown breakpoint `#{$name}`. Available: #{map.keys($breakpoints)}";
+  }
+
+  @media (max-width: $value) {
+    @content;
+  }
+}

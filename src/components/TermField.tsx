@@ -1,23 +1,21 @@
 import Slider from 'rc-slider';
-import { TERM } from '../constants';
-import { formatPercent } from '../lib/format';
+import { SPECIAL_CHARS, TERM, TEXTS } from '@constants';
+import { createMarks, formatPercent } from '@utils';
 
-interface Props {
+type TProps = {
   value: number;
   dailyRate: number;
   onChange: (value: number) => void;
-}
+};
 
-const marks = Object.fromEntries(
-  Array.from({ length: TERM.max - TERM.min + 1 }, (_, i) => [TERM.min + i, String(TERM.min + i)]),
-);
+const marks = createMarks(TERM.min, TERM.max);
 
-export function TermField({ value, dailyRate, onChange }: Props) {
+export function TermField({ value, dailyRate, onChange }: TProps) {
   return (
     <fieldset className="calculator-form__row calculator-form__second-range calculator-form__row--sb">
       <div className="calculator-form__range calculator-form__term-range">
         <label className="calculator-form__range-label" id="term-label">
-          Срок инвестиций ( Месяцев )
+          {TEXTS.term.label}
         </label>
         <Slider
           className="range range--term"
@@ -31,9 +29,9 @@ export function TermField({ value, dailyRate, onChange }: Props) {
         />
       </div>
       <div className="calculator-form__percent interest-rate">
-        <div className="interest-rate__title">Процентная ставка</div>
+        <div className="interest-rate__title">{TEXTS.term.rateTitle}</div>
         <div className="interest-rate__value">
-          <span className="interest-rate__value-percent">{formatPercent(dailyRate).replace(' ', '')}</span> в день
+          <span className="interest-rate__value-percent">{formatPercent(dailyRate, SPECIAL_CHARS.empty)}</span> {TEXTS.term.rateSuffix}
         </div>
       </div>
     </fieldset>

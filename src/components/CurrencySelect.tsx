@@ -1,14 +1,14 @@
-import { CURRENCIES, type Currency } from '../constants';
+import { CURRENCIES, type TCurrency, TEXTS } from '@constants';
 
-interface Props {
-  value: Currency;
-  onChange: (value: Currency) => void;
-}
+type TProps = {
+  value: TCurrency;
+  onChange: (value: TCurrency) => void;
+};
 
-export function CurrencySelect({ value, onChange }: Props) {
+export function CurrencySelect({ value, onChange }: TProps) {
   return (
     <fieldset className="calculator-form__row">
-      <legend className="visually-hidden">Валюта</legend>
+      <legend className="visually-hidden">{TEXTS.currency.legend}</legend>
       <div className="calculator-form__currency">
         {CURRENCIES.map((currency) => (
           <label key={currency} className="calculator-form__currency-label">

@@ -9,6 +9,27 @@ $border: 0.2rem solid $border-color;
 $container: 116rem;
 $gap: 2rem;
 
+// breakpoints (max-width)
+$breakpoints: (
+  xl: 1200px,
+  lg: 959px,
+  md: 639px,
+  sm: 479px,
+);
+
+// layout width (px) for each range: html font-size makes 1rem = $root-font-base px on it
+$root-design-widths: (
+  base: 1920,
+  xl: 960,
+  lg: 640,
+  md: 480,
+  sm: 320,
+);
+$root-font-base: 10;
+
+// rc-slider class prefix
+$rc-slider: '.rc-slider';
+
 %vertical-align {
   display: flex;
   align-items: center;
